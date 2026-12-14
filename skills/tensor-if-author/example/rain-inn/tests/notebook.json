@@ -1,0 +1,12 @@
+{
+  "opening": 0,
+  "steps": [
+    {"expect": {"page": "Notebook \\(0\\)", "notPage": "Note a clue"}},
+    {"button": "note_toggle", "expect": {"vars": {"note_open": "1"}, "page": "Note a clue"}},
+    {"form": "note_add", "data": {"note": "Fresh rope marks on the well rim <b>"}, "expect": {"state": {"notes": ["Fresh rope marks on the well rim <b>"]}, "page": "Notebook \\(1\\)[\\s\\S]*rope marks on the well rim &lt;b&gt;"}},
+    {"form": "note_add", "data": {"note": ""}, "expect": {"notices": "Write something first"}},
+    {"send": "I'll go take a look at the back hill.", "narration": "The rain has eased a little.\n\n[LETTER|Zhou Yuan|I will wait for you by the well on the back hill.]", "expect": {"request": "Fresh rope marks on the well rim", "page": "inn-letter"}},
+    {"button": "note_clear", "expect": {"state": {"notes": []}}},
+    {"send": "I go back to the common room.", "expect": {"notRequest": "Notes kept by the player character"}}
+  ]
+}

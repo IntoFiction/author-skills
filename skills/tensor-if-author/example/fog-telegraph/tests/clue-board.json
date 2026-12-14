@@ -1,0 +1,18 @@
+{
+  "opening": 0,
+  "steps": [
+    {"expect": {"page": "Clue board \\(0\\)", "notPage": "No clues yet"}},
+    {"send": "I slide the telegram under the ledger and ask Zhou Lan: “Was your brother aboard the Petrel?”",
+     "narration": "Zhou Lan's hand stops on the doorknob.\n\n[CLUE|Old codebook mark|The telegram opens with 73104, the shipping codebook withdrawn three years ago]",
+     "expect": {"state": {"clues": [{"name": "Old codebook mark", "note": "The telegram opens with 73104, the shipping codebook withdrawn three years ago"}]}, "page": "fog-clue[\\s\\S]*Clue board \\(1\\)", "suggestions": 1, "vars": {"truth_open": "0"}}},
+    {"send": "I take a closer look at \"Old codebook mark\".", "narration": "Nothing new turns up.",
+     "expect": {"vars": {"seen_Old codebook mark": "1", "truth_open": "0"}, "request": "already holds: Old codebook mark", "suggestions": 0}},
+    {"button": "deduce", "expect": {"notices": "Too few clues"}},
+    {"send": "I go downstairs to find Old Wei.", "narration": "Old Wei tells the truth.\n\n[CLUE|Pea coat|A man came at half past twelve and told the porter to keep him out of the log]\n\n[CLUE|Fresh tear|The back half of the codebook was torn out not long ago]",
+     "expect": {"vars": {"truth_open": "1"}, "page": "Clue board \\(3\\)", "suggestions": 2}},
+    {"llm": "Whoever sent the telegram knows the old codebook, most likely someone off the Petrel.", "button": "deduce", "expect": {"vars": {"deduction": "Whoever sent the telegram knows the old codebook, most likely someone off the Petrel."}}},
+    {"button": "board", "expect": {"vars": {"board_open": "1"}, "page": "Theory: Whoever sent the telegram"}},
+    {"button": "report", "expect": {"fill": "knock on the duty chief's door"}},
+    {"send": "@fill", "narration": "Zhou Lan opens the door.", "expect": {"request": "current theory", "page": "Clue board \\(3\\)"}}
+  ]
+}

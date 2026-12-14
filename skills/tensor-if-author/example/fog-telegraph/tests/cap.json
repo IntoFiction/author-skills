@@ -1,0 +1,19 @@
+{
+ "opening": 0,
+ "steps": [
+  {
+   "send": "I go through the filing cabinet from top to bottom.",
+   "narration": "The cabinet is crammed full.\n\n[CLUE|Clue 01|Item 1]\n[CLUE|Clue 02|Item 2]\n[CLUE|Clue 03|Item 3]\n[CLUE|Clue 04|Item 4]\n[CLUE|Clue 05|Item 5]\n[CLUE|Clue 06|Item 6]\n[CLUE|Clue 07|Item 7]\n[CLUE|Clue 08|Item 8]\n[CLUE|Clue 09|Item 9]\n[CLUE|Clue 10|Item 10]\n[CLUE|Clue 11|Item 11]\n[CLUE|Clue 12|Item 12]\n[CLUE|Clue 13|Item 13]",
+   "expect": {
+    "page": "Clue board \\(12\\)"
+   }
+  },
+  {
+   "button": "board",
+   "expect": {
+    "page": "<li><b>Clue 13",
+    "notPage": "<li><b>Clue 01"
+   }
+  }
+ ]
+}

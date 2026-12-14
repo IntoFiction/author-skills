@@ -1,0 +1,464 @@
+{
+ "spec": "chara_card_v3",
+ "spec_version": "3.0",
+ "data": {
+  "name": "The Rain-Night Inn",
+  "nickname": "",
+  "description": "An old inn at the end of a mountain road. A storm has closed the pass, and {{user}} has no choice but to spend the night. Under its roof are the innkeeper, Shen Fuling, and the belongings of a guest who vanished three days ago, still sitting in Room 203.\n\nThis is a short story of investigation and conversation: find out what became of the missing guest, and decide before dawn whether to leave.",
+  "personality": "",
+  "scenario": "Late autumn. Heavy rain, and a landslide has cut the mountain road. The story begins at eight in the evening.\n\n{{user}}'s role in this story: a traveler driven indoors by the storm, carrying nothing but a flashlight and a notebook.",
+  "first_mes": "Rain hammers the eaves like someone emptying a sack of gravel onto the roof.\n\nShen Fuling slides the oil lamp across the counter toward {{user}} without looking up.\n\n\"The road is out. No telling whether it opens tomorrow. 203 is empty. You may as well take it.\"\n\nWhen she says 203, her finger stops on the ledger.\n\n[LETTER|The Innkeeper|Settle the bill in the morning. Whatever you hear tonight, do not open your door.]",
+  "mes_example": "",
+  "creator_notes": "A storm has sealed the mountain, and you are stuck in an old inn for the night. Roll dice to search, spar with the innkeeper, and work out before dawn where the guest in Room 203 went.",
+  "system_prompt": "",
+  "post_history_instructions": "Any letter or note found in the inn is written as a single line `[LETTER|sender|content]`, for example `[LETTER|Zhou Yuan|I will wait for you by the well on the back hill.]`. On turns with no letter, output no such line. The content must not contain `|` or `]`.",
+  "alternate_greetings": [
+   "When {{user}} wakes, the rain outside has thinned, and a ring of keys is jingling at the far end of the corridor.\n\nThe door of Room 203 stands ajar, a sliver of lamplight showing through the gap. That lamp was out last night.\n\nShen Fuling is at the head of the stairs with a stack of clean sheets in her arms. She sees {{user}} and stops mid-step."
+  ],
+  "group_only_greetings": [],
+  "tags": [
+   "Simulator",
+   "TRPG"
+  ],
+  "creator": "Tensor I.F.",
+  "character_version": "1",
+  "character_book": {
+   "scan_depth": 6,
+   "token_budget": 6000,
+   "recursive_scanning": false,
+   "entries": [
+    {
+     "keys": [],
+     "secondary_keys": [],
+     "content": "The inn has three floors: the common room and kitchen on the first, guest rooms 201 to 203 on the second, and Shen Fuling's quarters on the third, which are closed to guests. The power is cut after ten at night, leaving only oil lamps. The missing guest is Zhou Yuan, who checked into Room 203 three days ago.",
+     "extensions": {
+      "personax": {
+       "ref": "r_inn",
+       "kind": 6,
+       "aliases": []
+      }
+     },
+     "enabled": true,
+     "insertion_order": 10,
+     "case_sensitive": false,
+     "use_regex": false,
+     "constant": true,
+     "selective": false,
+     "name": "House Rules"
+    },
+    {
+     "keys": [
+      "Shen Fuling",
+      "innkeeper"
+     ],
+     "secondary_keys": [],
+     "content": "The innkeeper, in her early forties, a woman of few words who never gives a straight answer about Room 203. She knows Zhou Yuan went to the dry well on the back hill, but believes he went of his own accord. At low trust she offers only lies; at high trust she will part with half a truth.",
+     "extensions": {
+      "personax": {
+       "ref": "c_shen",
+       "kind": 1,
+       "aliases": [
+        "the innkeeper"
+       ]
+      }
+     },
+     "enabled": true,
+     "insertion_order": 20,
+     "case_sensitive": false,
+     "use_regex": false,
+     "constant": false,
+     "selective": false,
+     "name": "Shen Fuling"
+    },
+    {
+     "keys": [
+      "dry well",
+      "back hill",
+      "well"
+     ],
+     "secondary_keys": [],
+     "content": "A dry well on the back hill, with fresh rope marks on its rim. At the bottom lies Zhou Yuan's pocket watch, stopped at 3:12 in the morning.",
+     "extensions": {
+      "personax": {
+       "ref": "p_well",
+       "kind": 2,
+       "aliases": [
+        "the well on the back hill"
+       ]
+      }
+     },
+     "enabled": true,
+     "insertion_order": 30,
+     "case_sensitive": false,
+     "use_regex": false,
+     "constant": false,
+     "selective": false,
+     "name": "The Dry Well"
+    }
+   ]
+  },
+  "assets": [
+   {
+    "type": "icon",
+    "uri": "embeded://assets/icon/image/cover.png",
+    "name": "cover",
+    "ext": "png"
+   },
+   {
+    "type": "x-risu-asset",
+    "uri": "embeded://assets/other/image/shen.png",
+    "name": "shen",
+    "ext": "png"
+   }
+  ],
+  "extensions": {
+   "personax": {
+    "format": 1,
+    "story": {
+     "languages": [
+      "en"
+     ],
+     "entry_visibility": 0,
+     "lore_settings": {
+      "scan_depth": 6,
+      "token_budget": 6000,
+      "recursive": false,
+      "full_word_match": false
+     },
+     "state_schema": {
+      "type": "object",
+      "properties": {
+       "date": {
+        "type": "string",
+        "description": "Which night it is, e.g. \"Night 1\""
+       },
+       "time_of_day": {
+        "type": "string",
+        "enum": [
+         "dawn",
+         "morning",
+         "day",
+         "evening",
+         "golden",
+         "night"
+        ]
+       },
+       "weather": {
+        "type": "string",
+        "enum": [
+         "clear",
+         "cloudy",
+         "rain",
+         "snow",
+         "fog"
+        ]
+       },
+       "location": {
+        "type": "string",
+        "description": "Where in the inn, e.g. \"Common room\", \"Room 201\""
+       },
+       "present_cast": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "NPCs present, by full name"
+       },
+       "notes": {
+        "type": "string"
+       }
+      }
+     },
+     "rules": {
+      "vars": [
+       {
+        "key": "hp",
+        "type": "int",
+        "min": 0,
+        "max": 10,
+        "default": 10,
+        "bar": true,
+        "label": "Stamina"
+       },
+       {
+        "key": "trust",
+        "type": "int",
+        "min": 0,
+        "max": 100,
+        "default": 20,
+        "bar": true,
+        "label": "Innkeeper's Trust"
+       },
+       {
+        "key": "phase",
+        "type": "enum",
+        "values": [
+         "arrive",
+         "search",
+         "end"
+        ],
+        "default": "arrive",
+        "label": "Phase"
+       },
+       {
+        "key": "clues",
+        "type": "list",
+        "default": [],
+        "label": "Clues"
+       },
+       {
+        "key": "d20",
+        "type": "int",
+        "min": 1,
+        "max": 20,
+        "default": 10,
+        "show": [
+         "prompt"
+        ],
+        "label": "Current Check"
+       },
+       {
+        "key": "event_now",
+        "type": "string",
+        "show": []
+       },
+       {
+        "key": "impact",
+        "type": "int",
+        "min": -2,
+        "max": 2,
+        "default": 0,
+        "from": "state_model",
+        "desc": "How this turn's words and actions from the player affect the innkeeper's trust: -2 very bad, 0 no change, 2 very good",
+        "show": []
+       },
+       {
+        "key": "check_ok",
+        "type": "computed",
+        "expr": "d20 >= 12",
+        "show": [
+         "prompt"
+        ],
+        "label": "Check Passed"
+       },
+       {
+        "key": "danger",
+        "type": "computed",
+        "expr": "hp <= 3",
+        "show": [
+         "ui",
+         "prompt"
+        ],
+        "label": "In Danger"
+       }
+      ],
+      "tables": {
+       "night_events": [
+        "the power goes out",
+        "footsteps sound from the floor above",
+        {
+         "value": "someone knocks at the door",
+         "weight": 2
+        }
+       ]
+      },
+      "actions": [
+       {
+        "name": "search_room",
+        "mode": "turn",
+        "text": "(I search the room.)"
+       },
+       {
+        "name": "rest",
+        "mode": "state"
+       }
+      ],
+      "rules": [
+       {
+        "on": "action:search_room",
+        "do": [
+         {
+          "roll": "1d20",
+          "into": "d20"
+         },
+         {
+          "set": "phase",
+          "to": "'search'"
+         }
+        ]
+       },
+       {
+        "on": "action:rest",
+        "if": "phase != 'end'",
+        "do": [
+         {
+          "add": "hp",
+          "by": "2"
+         }
+        ]
+       },
+       {
+        "on": "before_turn",
+        "if": "turn > 0 && turn % 4 == 0",
+        "do": [
+         {
+          "pick": "night_events",
+          "into": "event_now",
+          "exclude_recent": 1
+         }
+        ]
+       },
+       {
+        "on": "after_turn",
+        "do": [
+         {
+          "add": "trust",
+          "by": "impact * 5"
+         },
+         {
+          "set": "event_now",
+          "to": "''"
+         }
+        ]
+       },
+       {
+        "on": "after_turn",
+        "if": "phase == 'search'",
+        "do": [
+         {
+          "set": "phase",
+          "to": "'arrive'"
+         }
+        ]
+       }
+      ],
+      "prompts": [
+       {
+        "if": "phase == 'search'",
+        "at": "before_user",
+        "text": "This check: d20 = {{d20}}: {{check_ok == true ? 'success, one clue can be found' : 'failure, nothing is found and there is a small cost'}}. Write only the outcome; never state the dice number."
+       },
+       {
+        "if": "event_now != ''",
+        "at": "system_end",
+        "text": "A sudden event happens this turn: {{event_now}}."
+       },
+       {
+        "if": "trust >= 60",
+        "at": "system_end",
+        "once": true,
+        "text": "The innkeeper is beginning to trust {{user}} and will volunteer one piece of the past about the missing guest."
+       }
+      ]
+     },
+     "default_vars": {
+      "note_open": "0"
+     }
+    },
+    "openings": [
+     {
+      "title": "Sheltering from the Storm",
+      "initial_state": {
+       "date": "Night 1",
+       "time_of_day": "night",
+       "weather": "rain",
+       "location": "Common room",
+       "present_cast": [
+        "Shen Fuling"
+       ]
+      }
+     },
+     {
+      "title": "The Morning After the Rain",
+      "initial_state": {
+       "date": "Day 2",
+       "time_of_day": "morning",
+       "weather": "cloudy",
+       "location": "Second-floor corridor",
+       "present_cast": [
+        "Shen Fuling"
+       ]
+      }
+     }
+    ],
+    "assets": {
+     "embeded://assets/icon/image/cover.png": {
+      "key": "cover",
+      "kind": "cover"
+     },
+     "embeded://assets/other/image/shen.png": {
+      "key": "shen_default",
+      "kind": "portrait",
+      "variant": "default"
+     }
+    },
+    "cover": "cover",
+    "bindings": [
+     {
+      "asset": "shen_default",
+      "entry": "c_shen",
+      "default": true
+     }
+    ],
+    "links": [
+     {
+      "from": "c_shen",
+      "to": "p_well",
+      "relation": "knows the truth"
+     }
+    ],
+    "templates": [
+     {
+      "id": 0,
+      "enabled": true,
+      "html": "<div class=\"box\"><div class=\"row\"><span>Stamina</span><meter min=\"0\" max=\"10\" value=\"{{vars.hp}}\"></meter><b>{{vars.hp}}</b></div><div class=\"row\"><span>Trust</span><meter min=\"0\" max=\"100\" value=\"{{vars.trust}}\"></meter><b>{{vars.trust}}</b></div>{{#vars.danger}}<p class=\"warn\">Your stamina is nearly gone.</p>{{/vars.danger}}<div class=\"row\"><button data-px-action=\"search_room\">Search the room</button><button data-px-action=\"rest\">Rest</button></div></div>",
+      "css": ".box{display:grid;gap:8px;padding:10px 12px;background:#2b2118;color:#f4e9d8;border-radius:8px;font-size:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row meter{flex:1;min-width:80px}.row button{min-height:32px;padding:4px 12px;cursor:pointer}.warn{margin:0;color:#ff9d8a}",
+      "sort": 0,
+      "slot": "hud",
+      "name": "Main panel"
+     },
+     {
+      "id": 0,
+      "enabled": true,
+      "html": "<figure class=\"inn-letter\"><figcaption>From $1</figcaption><p>$2</p></figure>",
+      "css": "",
+      "sort": 10,
+      "slot": "regex",
+      "name": "Letter",
+      "flags": "g",
+      "pattern": "\\[LETTER\\|([^\\]|\\n]{1,40})\\|([^\\]|\\n]{1,400})\\]"
+     },
+     {
+      "id": 0,
+      "enabled": true,
+      "html": "(A letter from $1: $2)",
+      "css": "",
+      "sort": 20,
+      "slot": "regex_prompt",
+      "name": "Letters in history become one sentence",
+      "flags": "g",
+      "pattern": "\\[LETTER\\|([^\\]|\\n]{1,40})\\|([^\\]|\\n]{1,400})\\]"
+     },
+     {
+      "id": 0,
+      "enabled": true,
+      "html": "",
+      "css": ".inn-letter,.inn-notebook{margin:12px 0;padding:12px;border-radius:8px;background:#f6ecd9;color:#3a2a18;max-width:100%}.inn-letter figcaption{font-size:12px;opacity:.75}.inn-notebook button{min-height:32px;padding:4px 10px;cursor:pointer}.inn-notebook input{max-width:100%;min-height:32px}.inn-notebook ul{margin:8px 0;padding-left:18px}",
+      "sort": 30,
+      "slot": "style",
+      "name": "Card styles"
+     },
+     {
+      "id": 0,
+      "enabled": true,
+      "css": "",
+      "sort": 40,
+      "slot": "lua",
+      "name": "Notebook",
+      "file": "notebook.lua"
+     }
+    ]
+   }
+  }
+ }
+}
